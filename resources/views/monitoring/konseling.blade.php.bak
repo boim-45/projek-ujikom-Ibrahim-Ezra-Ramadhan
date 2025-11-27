@@ -1,0 +1,60 @@
+@php
+    $user = auth()->user();
+    if ($user->level == 'admin') {
+        $layout = 'admin.layout.adminmain';
+    } elseif ($user->level == 'kesiswaan') {
+        $layout = 'kesiswaan.layout.kesiswaanmain';
+    } elseif ($user->level == 'kepsek') {
+        $layout = 'kepsek.layout.kepsekmain';
+    } else {
+        $layout = 'admin.layout.adminmain';
+    }
+@endphp
+@extends($layout)
+@section('content')
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">Monitoring Konseling Siswa</h1>
+    
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Data Konseling</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Tanggal</th>
+                            <th>Siswa</th>
+                            <th>Kelas</th>
+                            <th>Jenis Layanan</th>
+                            <th>Topik</th>
+                            <th>Status</th>
+                            <th>Konselor</th>\n                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($konselings as $key => $konseling)
+                        <tr>
+                            <td>{{ $key + 1 }}</td>
+                            <td>{{ $konseling->tanggal_konseling ? $konseling->tanggal_konseling->format('d/m/Y') : '-' }}</td>
+                            <td>{{ $konseling->siswa->nama_siswa }}</td>
+                            <td>{{ $konseling->siswa->kelas->nama_kelas ?? '-' }}</td>
+                            <td>{{ $konseling->jenis_layanan }}</td>
+                            <td>{{ $konseling->topik }}</td>
+                            <td>
+                                <span class="badge badge-{{ $konseling->status == 'Selesai' ? 'success' : 'warning' }}">
+                                    {{ $konseling->status }}
+                                </span>
+                            </td>
+                            <td>{{ $konseling->guruKonselor->nama_guru }}</td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
